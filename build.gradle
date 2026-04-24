@@ -1,5 +1,19 @@
 plugins {
-	id 'groovy'
+	id 'java'
+	id 'org.springframework.boot' version '4.0.6'
+	id 'io.spring.dependency-management' version '1.1.7'
+}
+
+dependencies {
+	implementation project(':api')
+	implementation project(':core')
+	implementation project(':data')
+	implementation 'org.springframework.boot:spring-boot-starter-web'
+	implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+}
+
+springBoot {
+	mainClass = 'com.karlustav.assessment.AssessmentApplication'
 }
 
 allprojects {
@@ -16,4 +30,10 @@ subprojects {
 			languageVersion = JavaLanguageVersion.of(25)
 		}
 	}
+}
+
+tasks.register('testAll') {
+	group = 'verification'
+	description = 'Runs tests for all modules'
+	dependsOn subprojects.collect { "${it.path}:test" }
 }
