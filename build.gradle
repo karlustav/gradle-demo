@@ -1,0 +1,19 @@
+plugins {
+	id 'groovy'
+}
+
+allprojects {
+	group = 'com.karlustav'
+	version = '0.0.1-SNAPSHOT'
+	repositories {
+		mavenCentral()
+	}
+}
+
+subprojects {
+	java {
+		toolchain {
+			languageVersion = JavaLanguageVersion.of(25)
+		}
+	}
+}
